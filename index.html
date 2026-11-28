@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS LOBBY | Sala de Espera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tela de Entrada no Lobby -->
+  <div id="join-screen" class="join-overlay">
+    <div class="join-card">
+      <div class="brand-badge">REALTIME LOBBY</div>
+      <h1>NEXUS <span>SQUAD</span></h1>
+      <p class="subtitle">Entre em uma sala de espera para conversar e montar seu time em tempo real.</p>
+
+      <div id="config-warning" class="config-warning hidden">
+        Configure suas credenciais do Firebase no arquivo <code>app.js</code> antes de iniciar.
+      </div>
+
+      <form id="join-form">
+        <div class="field">
+          <label for="nickname">Seu Nickname</label>
+          <input type="text" id="nickname" placeholder="Ex: ShadowBR" maxlength="18" required autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="role">Função no Time</label>
+          <select id="role">
+            <option value="Duelista">Duelista</option>
+            <option value="Suporte">Suporte</option>
+            <option value="Tanque">Tanque</option>
+            <option value="Sniper">Sniper</option>
+            <option value="Estrategista">Estrategista</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="room-code">Código da Sala</label>
+          <input type="text" id="room-code" value="SQUAD-01" placeholder="Ex: SQUAD-01" maxlength="16" required autocomplete="off" />
+          <small>Use o mesmo código em outra aba ou envie para um amigo testar junto.</small>
+        </div>
+
+        <button type="submit" class="btn-primary">ENTRAR NA SALA</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interface Principal do Lobby -->
+  <div id="lobby-app" class="lobby-container hidden">
+    <!-- Barra Lateral: Jogadores e Status -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div>
+          <span class="label-mini">SALA ATUAL</span>
+          <h2 id="display-room">SQUAD-01</h2>
+        </div>
+        <button id="copy-room-btn" class="btn-icon" title="Copiar código da sala">Copiar</button>
+      </div>
+
+      <div id="match-banner" class="match-banner waiting">
+        <span class="status-dot"></span>
+        <span id="match-status-text">Aguardando jogadores prontos...</span>
+      </div>
+
+      <div class="players-section">
+        <div class="section-title">
+          <span>JOGADORES NA SALA</span>
+          <span id="ready-counter" class="counter-pill">0/0 prontos</span>
+        </div>
+        <ul id="players-list" class="players-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="ready-btn" class="btn-ready">MARCAR COMO PRONTO</button>
+        <button id="leave-btn" class="btn-leave">Sair da Sala</button>
+      </div>
+    </aside>
+
+    <!-- Área Principal: Chat do Lobby -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div>
+          <h3>Chat da Sala de Espera</h3>
+          <span id="user-badge" class="user-badge">Conectado</span>
+        </div>
+        <span class="live-indicator">● ONLINE</span>
+      </header>
+
+      <section id="messages-container" class="messages-container"></section>
+
+      <div class="quick-chat">
+        <button type="button" class="quick-btn" data-msg="Bora puxar partida!">Bora puxar!</button>
+        <button type="button" class="quick-btn" data-msg="Espera 1 minuto, já volto.">Espera 1 min</button>
+        <button type="button" class="quick-btn" data-msg="Alguém pode trocar para Suporte?">Precisa de Suporte</button>
+        <button type="button" class="quick-btn" data-msg="Tudo pronto aqui, pode dar play!">Tudo pronto!</button>
+      </div>
+
+      <form id="chat-form" class="chat-form">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Digite uma mensagem para o squad..."
+          maxlength="300"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-send">Enviar</button>
+      </form>
+    </main>
+  </div>
+
+
+</body>
+</html>
+
+<script type="module" src="./js/app.js"></script>
